@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resep UR - Buku Resep (CRUD)</title>
+    <!-- Tailwind via CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="js/tailwind-config.js"></script>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+
+    <!-- SideNavBar Component -->
+    <aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#fbf9f7] dark:bg-stone-950 z-50">
+        <div class="flex flex-col h-full p-6 space-y-8">
+            <div class="space-y-1">
+                <div class="text-2xl font-bold tracking-tight text-[#1b1c1b] dark:text-stone-100 font-headline">Resep UR</div>
+                <div class="text-xs text-on-surface-variant/70 font-label uppercase tracking-widest">Asisten Dapur Digital</div>
+            </div>
+            
+            <nav class="flex flex-col gap-2">
+                <a href="index.html" class="flex items-center gap-3 px-4 py-2 text-stone-500 dark:text-stone-400 hover:text-[#9d4300] dark:hover:text-stone-200 hover:bg-[#f5f3f1] dark:hover:bg-stone-800 transition-colors duration-200 rounded-lg group">
+                    <span class="material-symbols-outlined">home_app_logo</span>
+                    <span class="font-body text-sm">Halaman Utama</span>
+                </a>
+                <a href="recipes.html" class="flex items-center gap-3 px-4 py-2 text-[#9d4300] dark:text-[#f97316] font-semibold bg-[#ffffff] dark:bg-stone-800 rounded-lg shadow-sm">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    <span class="font-body text-sm">Buku Resep</span>
+                </a>
+            </nav>
+
+            <div class="mt-auto">
+                <div class="p-4 bg-surface-container-low rounded-xl border border-outline-variant/10">
+                    <p class="text-xs font-label text-on-surface-variant leading-relaxed">
+                        Tata resep Anda dengan rapi dan teratur.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Canvas -->
+    <main class="ml-64 min-h-screen relative">
+        <!-- TopAppBar Component -->
+        <header class="sticky top-0 z-40 w-full bg-[#fbf9f7]/80 dark:bg-stone-950/80 backdrop-blur-xl">
+            <div class="flex items-center justify-between px-8 py-6">
+                <!-- Search Section -->
+                <div class="flex-1 max-w-2xl relative">
+                    <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+                    <input type="text" id="search-input" placeholder="Cari di catatan resep Anda..." class="w-full pl-12 pr-4 py-3 bg-surface-container-low rounded-xl focus:bg-surface-container-lowest focus:ring-0 focus:outline-none transition-all border-none font-body text-sm placeholder:text-on-surface-variant/50">
+                </div>
+                <!-- Action Section -->
+                <div class="flex items-center gap-6 ml-8">
+                    <button onclick="scrollToForm()" class="bg-[#9d4300] dark:bg-[#f97316] text-white px-6 py-3 rounded-lg font-body font-medium text-sm flex items-center gap-2 hover:-translate-y-1 hover:shadow-lg transition-all duration-300 active:scale-[0.98]">
+                        <span class="material-symbols-outlined text-lg">add</span>
+                        Tambah Resep Baru
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="px-8 py-10 max-w-4xl mx-auto">
+            
+            <!-- ADD/EDIT FORM SECTION -->
+            <div class="mb-16 bg-surface-container-lowest p-8 rounded-2xl shadow-sm border border-outline-variant/10" id="form-container">
+                <h2 id="form-title" class="text-2xl font-bold font-headline mb-6 text-on-surface">Tambah Resep Baru</h2>
+                
+                <form id="recipe-form" class="flex flex-col gap-5">
+                    <!-- Hidden ID input for Edit -->
+                    <input type="hidden" id="recipe-id">
+                    
+                    <div>
+                        <label for="recipe-name" class="block text-sm font-semibold text-on-surface-variant mb-1">Nama Resep *</label>
+                        <input type="text" id="recipe-name" required class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-400 focus:bg-surface-container-lowest transition-all" placeholder="misal: Nasi Goreng Spesial">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label for="recipe-ingredients" class="block text-sm font-semibold text-on-surface-variant mb-1">Bahan-bahan *</label>
+                            <textarea id="recipe-ingredients" required rows="4" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-400 focus:bg-surface-container-lowest transition-all" placeholder="misal: 2 siung bawang putih, 1 butir telur..."></textarea>
+                        </div>
+                        <div>
+                            <label for="recipe-steps" class="block text-sm font-semibold text-on-surface-variant mb-1">Cara Memasak *</label>
+                            <textarea id="recipe-steps" required rows="4" class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-400 focus:bg-surface-container-lowest transition-all" placeholder="1. Potong-potong semua bahan masakan..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-end gap-3 mt-4">
+                        <button type="button" id="cancel-btn" onclick="resetForm()" class="hidden px-6 py-2.5 rounded-lg font-medium text-sm text-error bg-error-container/50 hover:bg-error-container transition-colors">
+                            Batal Edit
+                        </button>
+                        <button type="submit" id="submit-btn" class="px-8 py-2.5 bg-primary text-on-primary font-medium text-sm rounded-lg hover:opacity-90 transition-opacity">
+                            Simpan Resep
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Page Header -->
+            <div class="mb-10">
+                <h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2 font-headline">Koleksi Resep Saya</h1>
+                <p class="text-on-surface-variant font-body">Kelola kreasi masakan dan resep favorit keluarga Anda.</p>
+            </div>
+
+            <!-- Bento Grid of Recipes (Dynamic Container) -->
+            <div id="recipe-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- Recipe Cards will be injected here via JavaScript -->
+            </div>
+
+        </div>
+
+
+
+    </main>
+
+    <!-- External JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
