@@ -18,7 +18,7 @@
 <body class="font-body overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
 
     <!-- SideNavBar Anchor -->
-    <aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#fbf9f7] dark:bg-stone-950 flex flex-col p-6 space-y-8 z-50">
+    <aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#fbf9f7] dark:bg-stone-950 flex-col p-6 space-y-8 z-50">
         <div class="flex flex-col">
             <h1 class="text-2xl font-bold tracking-tight text-[#1b1c1b] dark:text-stone-100 font-headline">UR Recipe</h1>
             <p class="text-xs text-stone-500 font-label tracking-widest uppercase mt-1">Asisten Dapur Digital</p>
@@ -40,7 +40,7 @@
     </aside>
 
     <!-- TopAppBar Anchor -->
-    <header class="sticky top-0 z-40 w-full bg-[#fbf9f7]/80 dark:bg-stone-950/80 backdrop-blur-xl flex items-center justify-between px-8 py-4 ml-64 w-[calc(100%-16rem)]">
+    <header class="sticky top-0 z-40 w-full bg-[#fbf9f7]/80 dark:bg-stone-950/80 backdrop-blur-xl flex items-center justify-between px-4 md:px-8 py-4 md:ml-64 md:w-[calc(100%-16rem)]">
         <div class="flex items-center gap-6">
             <nav class="hidden md:flex items-center gap-8">
                 <a href="#" class="text-[#9d4300] dark:text-[#f97316] font-medium font-label flex items-center gap-2">
@@ -55,11 +55,11 @@
         </div>
     </header>
     <!-- Main Content Area -->
-    <main class="ml-64 p-8">
+    <main class="md:ml-64 p-4 md:p-8 pb-24 md:pb-8">
         <!-- Hero Section -->
         <section class="mb-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7">
-                <h2 class="text-6xl font-extrabold font-headline leading-tight tracking-tight text-on-surface mb-6">
+                <h2 class="text-4xl md:text-6xl font-extrabold font-headline leading-tight tracking-tight text-on-surface mb-6">
                     Memasak dengan <span class="text-primary italic">Penuh Perhatian.</span>
                 </h2>
                 <p class="text-lg text-on-surface-variant max-w-xl mb-10 leading-relaxed">
@@ -170,5 +170,16 @@
 
     </main>
 
+    <!-- Mobile Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800 flex justify-around p-3 z-50 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+        <a href="index.html" class="flex flex-col items-center gap-1 text-[#9d4300] dark:text-[#f97316]">
+            <span class="material-symbols-outlined text-xl">home_app_logo</span>
+            <span class="text-[10px] font-semibold">Utama</span>
+        </a>
+        <a href="recipes.html" class="flex flex-col items-center gap-1 text-stone-500 dark:text-stone-400 hover:text-[#9d4300] dark:hover:text-[#f97316] transition-colors">
+            <span class="material-symbols-outlined text-xl">menu_book</span>
+            <span class="text-[10px] font-semibold">Buku Resep</span>
+        </a>
+    </nav>
 </body>
 </html>
